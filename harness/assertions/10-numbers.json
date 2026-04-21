@@ -1,0 +1,13 @@
+{
+  "file": "10-numbers.tcl",
+  "painPoint": "PP-10 Number literals in all Tcl forms",
+  "description": "decimal, hex, octal, binary, float",
+  "checks": [
+    { "name": "integer",   "line": 1, "col": 6, "mustInclude": "constant.numeric.integer" },
+    { "name": "hex",       "line": 2, "col": 6, "mustInclude": "constant.numeric.hex" },
+    { "name": "octal",     "line": 3, "col": 6, "mustInclude": "constant.numeric.octal" },
+    { "name": "binary",    "line": 4, "col": 6, "mustInclude": "constant.numeric.binary" },
+    { "name": "float",     "line": 5, "col": 6, "mustInclude": "constant.numeric.float" },
+    { "name": "float exp", "line": 6, "col": 6, "mustInclude": "constant.numeric.float" }
+  ]
+}

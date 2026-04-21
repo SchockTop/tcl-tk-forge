@@ -1,0 +1,9 @@
+{
+  "file": "01-comment-after-brace.tcl",
+  "description": "Top-level proc, comments ignored in scan",
+  "braceImbalance": 0,
+  "bracketImbalance": 0,
+  "expected": [
+    { "kind": "proc", "name": "demo", "container": "", "detail": "" }
+  ]
+}

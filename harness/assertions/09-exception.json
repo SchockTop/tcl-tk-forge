@@ -1,0 +1,12 @@
+{
+  "file": "09-exception.tcl",
+  "painPoint": "PP-08 Exception handling (try/on/trap/finally) recognised as control",
+  "description": "try/on/trap/finally distinct from builtins",
+  "checks": [
+    { "name": "try",       "line": 1, "col": 0, "mustInclude": "keyword.control.exception" },
+    { "name": "on",        "line": 3, "col": 2, "mustInclude": "keyword.control.exception" },
+    { "name": "error",     "line": 3, "col": 5, "mustInclude": "keyword.control.exception" },
+    { "name": "trap",      "line": 5, "col": 2, "mustInclude": "keyword.control.exception" },
+    { "name": "finally",   "line": 7, "col": 2, "mustInclude": "keyword.control.exception" }
+  ]
+}

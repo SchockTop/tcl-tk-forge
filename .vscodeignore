@@ -1,0 +1,26 @@
+# Source — bundled into dist/ by esbuild
+src/
+**/*.ts
+**/*.map
+tsconfig.json
+esbuild.mjs
+
+# Build tooling
+node_modules/
+
+# Dev/test infrastructure
+harness/
+.github/
+docs/
+
+# Config & metadata
+.gitignore
+.eslintrc*
+.prettierrc*
+CONTRIBUTING.md
+DEVLOG.md
+REQUIREMENTS.md
+
+# OS
+.DS_Store
+Thumbs.db

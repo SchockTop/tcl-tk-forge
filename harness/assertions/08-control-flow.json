@@ -1,0 +1,12 @@
+{
+  "file": "08-control-flow.tcl",
+  "painPoint": "PP-07 Control-flow keywords (foreach, if, switch, continue)",
+  "description": "Control-flow identifiers distinct from builtin commands",
+  "checks": [
+    { "name": "foreach",     "line": 1, "col": 0,  "mustInclude": "keyword.control" },
+    { "name": "if",          "line": 2, "col": 4,  "mustInclude": "keyword.control" },
+    { "name": "continue",    "line": 2, "col": 21, "mustInclude": "keyword.control" },
+    { "name": "switch",      "line": 3, "col": 4,  "mustInclude": "keyword.control" },
+    { "name": "default case","line": 5, "col": 8,  "mustInclude": "keyword.control" }
+  ]
+}

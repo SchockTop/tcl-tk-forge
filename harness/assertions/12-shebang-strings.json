@@ -1,0 +1,15 @@
+{
+  "file": "12-shebang-strings.tcl",
+  "painPoint": "PP-06/PP-09 Shebang comment, strings with escapes/subst",
+  "description": "shebang, regular comment, double-quoted string with escape/$var/[cmd]",
+  "checks": [
+    { "name": "shebang",            "line": 1, "col": 0,  "mustInclude": "comment.line.shebang" },
+    { "name": "regular comment",    "line": 2, "col": 0,  "mustInclude": "comment.line" },
+    { "name": "puts builtin",       "line": 3, "col": 0,  "mustInclude": "support.function.builtin" },
+    { "name": "string start quote", "line": 3, "col": 5,  "mustInclude": "string.quoted.double" },
+    { "name": "\\n escape in str",  "line": 3, "col": 12, "mustInclude": "constant.character.escape" },
+    { "name": "$user in string",    "line": 3, "col": 21, "mustInclude": "variable" },
+    { "name": "[clock ...] in str", "line": 3, "col": 31, "mustInclude": "meta.command-substitution" },
+    { "name": "clock builtin",      "line": 3, "col": 32, "mustInclude": "support.function.builtin" }
+  ]
+}

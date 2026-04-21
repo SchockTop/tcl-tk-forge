@@ -1,0 +1,86 @@
+{
+  "name": "tcl-tk-forge",
+  "displayName": "Tcl/Tk Forge",
+  "description": "Modern Tcl/Tk language support for VS Code — accurate highlighting, smart indentation, snippets, workspace-wide symbols, go-to-definition, hover docs and completion.",
+  "version": "0.1.0",
+  "publisher": "tcl-tk-forge",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:tcl"
+  ],
+  "categories": ["Programming Languages", "Snippets"],
+  "keywords": ["tcl", "tk", "wish", "tclsh", "expect", "tcltest"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "tcl",
+        "aliases": ["Tcl", "tcl", "Tcl/Tk"],
+        "extensions": [".tcl", ".tk", ".tm", ".exp", ".wish", ".itcl", ".test"],
+        "filenames": ["tclIndex", "pkgIndex.tcl"],
+        "firstLine": "^#!.*\\b(tclsh|wish|expect)\\b",
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "tcl",
+        "scopeName": "source.tcl",
+        "path": "./syntaxes/tcl.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "tcl",
+        "path": "./snippets/tcl.json"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Tcl/Tk Forge",
+      "properties": {
+        "tclTkForge.manpageBase": {
+          "type": "string",
+          "default": "https://www.tcl-lang.org/man/tcl8.6",
+          "description": "Base URL used for manpage links in hover tooltips."
+        },
+        "tclTkForge.indexGlob": {
+          "type": "string",
+          "default": "**/*.{tcl,tk,tm,itcl,test}",
+          "description": "Glob pattern used to find Tcl files in the workspace for indexing."
+        },
+        "tclTkForge.indexExcludeGlob": {
+          "type": "string",
+          "default": "**/{node_modules,.git,out,dist,build}/**",
+          "description": "Files to skip when indexing."
+        },
+        "tclTkForge.diagnostics.balance": {
+          "type": "boolean",
+          "default": true,
+          "description": "Report unbalanced braces and brackets as warnings."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[tcl]": {
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "editor.wordBasedSuggestions": "off"
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "esbuild": "^0.23.0",
+    "typescript": "^5.5.0"
+  }
+}

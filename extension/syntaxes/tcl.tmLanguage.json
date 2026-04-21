@@ -1,0 +1,303 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Tcl",
+  "scopeName": "source.tcl",
+  "fileTypes": ["tcl", "tk", "tm", "exp", "wish", "itcl", "test"],
+  "patterns": [
+    { "include": "#shebang" },
+    { "include": "#comment-line" },
+    { "include": "#proc-definition" },
+    { "include": "#namespace-eval" },
+    { "include": "#package-stmt" },
+    { "include": "#variable-decl" },
+    { "include": "#control-flow" },
+    { "include": "#exception-handling" },
+    { "include": "#expr-command" },
+    { "include": "#tk-widget-commands" },
+    { "include": "#tk-geometry" },
+    { "include": "#tk-bind" },
+    { "include": "#builtin-commands" },
+    { "include": "#variable-substitution" },
+    { "include": "#string-double" },
+    { "include": "#braced-block" },
+    { "include": "#command-substitution" },
+    { "include": "#option-flag" },
+    { "include": "#numbers" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "shebang": {
+      "match": "^(#!).*$",
+      "name": "comment.line.shebang.tcl",
+      "captures": {
+        "1": { "name": "punctuation.definition.comment.tcl" }
+      }
+    },
+    "comment-line": {
+      "patterns": [
+        {
+          "comment": "Full-line comment (leading whitespace then #).",
+          "begin": "(?:^|(?<=;))\\s*(#)",
+          "end": "(?<!\\\\)(?:\\\\\\\\)*$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.comment.tcl" }
+          },
+          "name": "comment.line.number-sign.tcl",
+          "patterns": [
+            { "match": "\\\\$", "name": "constant.character.escape.continuation.tcl" }
+          ]
+        },
+        {
+          "comment": "Trailing comment after a semicolon terminator.",
+          "begin": "(?<=;)\\s*(#)",
+          "end": "$",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.comment.tcl" }
+          },
+          "name": "comment.line.trailing.tcl"
+        }
+      ]
+    },
+    "proc-definition": {
+      "comment": "proc NAME ARGS BODY — capture the proc keyword and name.",
+      "match": "(?<![\\w:])(proc)\\s+((?:::)?[A-Za-z_][\\w]*(?:::[A-Za-z_][\\w]*)*)",
+      "captures": {
+        "1": { "name": "storage.type.proc.tcl keyword.control.tcl" },
+        "2": { "name": "entity.name.function.tcl" }
+      }
+    },
+    "namespace-eval": {
+      "comment": "namespace eval/import/export/current/delete/children/origin/parent/qualifiers/tail/which/unknown/ensemble/path/code/inscope/upvar/exists.",
+      "match": "(?<![\\w:])(namespace)\\s+(eval|import|export|current|delete|children|origin|parent|qualifiers|tail|which|unknown|ensemble|path|code|inscope|upvar|exists|forget)\\b(?:\\s+((?:::)?[A-Za-z_][\\w]*(?:::[A-Za-z_][\\w]*)*))?",
+      "captures": {
+        "1": { "name": "storage.type.namespace.tcl keyword.control.tcl" },
+        "2": { "name": "keyword.other.namespace-action.tcl" },
+        "3": { "name": "entity.name.namespace.tcl" }
+      }
+    },
+    "package-stmt": {
+      "match": "(?<![\\w:])(package)\\s+(require|provide|ifneeded|names|vcompare|versions|present|forget|unknown|prefer)\\b(?:\\s+((?:-exact\\s+)?[A-Za-z_][\\w:-]*))?(?:\\s+([\\d.]+))?",
+      "captures": {
+        "1": { "name": "keyword.other.package.tcl" },
+        "2": { "name": "keyword.other.package-action.tcl" },
+        "3": { "name": "entity.name.package.tcl" },
+        "4": { "name": "constant.numeric.version.tcl" }
+      }
+    },
+    "variable-decl": {
+      "comment": "variable/global/upvar — declare or link a variable in current scope.",
+      "match": "(?<![\\w:])(variable|global|upvar)\\b",
+      "name": "storage.type.variable.tcl keyword.declaration.variable.tcl"
+    },
+    "control-flow": {
+      "match": "(?<![\\w:])(if|elseif|else|then|while|for|foreach|switch|break|continue|return|default|case)\\b",
+      "name": "keyword.control.tcl"
+    },
+    "exception-handling": {
+      "match": "(?<![\\w:])(try|catch|throw|error|on|trap|finally)\\b",
+      "name": "keyword.control.exception.tcl"
+    },
+    "expr-command": {
+      "comment": "expr { ... } — mathematical expression sub-language.",
+      "begin": "(?<![\\w:])(expr)\\s+(\\{)",
+      "end": "(\\})",
+      "beginCaptures": {
+        "1": { "name": "support.function.builtin.expr.tcl" },
+        "2": { "name": "punctuation.section.expression.begin.tcl" }
+      },
+      "endCaptures": {
+        "1": { "name": "punctuation.section.expression.end.tcl" }
+      },
+      "name": "meta.expression.tcl",
+      "patterns": [
+        { "include": "#variable-substitution" },
+        { "include": "#command-substitution" },
+        { "include": "#string-double" },
+        { "include": "#numbers" },
+        {
+          "match": "\\b(eq|ne|in|ni|&&|\\|\\|)\\b",
+          "name": "keyword.operator.logical.tcl"
+        },
+        {
+          "match": "\\b(abs|acos|asin|atan|atan2|bool|ceil|cos|cosh|double|entier|exp|floor|fmod|hypot|int|isqrt|log|log10|max|min|pow|rand|round|sin|sinh|sqrt|srand|tan|tanh|wide)\\b",
+          "name": "support.function.math.tcl"
+        },
+        {
+          "match": "[+\\-*/%<>=!&|^~?:]",
+          "name": "keyword.operator.arithmetic.tcl"
+        }
+      ]
+    },
+    "tk-widget-commands": {
+      "comment": "Tk widget-creating commands.",
+      "match": "(?<![\\w:])(button|label|entry|frame|toplevel|text|canvas|listbox|menu|menubutton|message|radiobutton|checkbutton|scale|scrollbar|spinbox|panedwindow|labelframe|tk_optionMenu|tk_messageBox|tk_getOpenFile|tk_getSaveFile|tk_chooseColor|tk_chooseDirectory|tk_popup|ttk::button|ttk::label|ttk::entry|ttk::frame|ttk::labelframe|ttk::checkbutton|ttk::radiobutton|ttk::combobox|ttk::notebook|ttk::panedwindow|ttk::progressbar|ttk::scale|ttk::scrollbar|ttk::separator|ttk::sizegrip|ttk::spinbox|ttk::treeview|ttk::menubutton|ttk::style)\\b",
+      "name": "support.function.tk.widget.tcl"
+    },
+    "tk-geometry": {
+      "match": "(?<![\\w:])(pack|grid|place|wm|winfo|focus|raise|lower|destroy|update|bell|clipboard|selection|event|font|image|option|tk|tkwait)\\b",
+      "name": "support.function.tk.geometry.tcl"
+    },
+    "tk-bind": {
+      "match": "(?<![\\w:])(bind|bindtags)\\b",
+      "name": "support.function.tk.bind.tcl"
+    },
+    "builtin-commands": {
+      "comment": "Core Tcl built-in commands.",
+      "match": "(?<![\\w:])(after|append|apply|array|auto_execok|auto_import|auto_load|auto_mkindex|auto_qualify|auto_reset|binary|cd|chan|clock|close|concat|coroutine|dict|encoding|eof|eval|exec|exit|expr|fblocked|fconfigure|fcopy|file|fileevent|flush|format|gets|glob|history|http|incr|info|interp|join|lappend|lassign|ledit|lindex|linsert|list|llength|lmap|load|lpop|lrange|lremove|lrepeat|lreplace|lreverse|lsearch|lseq|lset|lsort|memory|msgcat|my|next|nextto|open|parray|pid|pkg_mkIndex|platform|puts|pwd|read|refchan|regexp|registry|regsub|rename|scan|seek|self|set|socket|source|split|string|subst|tailcall|tcl_endOfWord|tcl_findLibrary|tcl_startOfNextWord|tcl_startOfPreviousWord|tcl_wordBreakAfter|tcl_wordBreakBefore|tcltest|tell|time|timerate|transchan|unknown|unload|unset|update|uplevel|vwait|yield|yieldto|zdup|zlib)\\b",
+      "name": "support.function.builtin.tcl"
+    },
+    "variable-substitution": {
+      "patterns": [
+        {
+          "comment": "${complex name} form — any chars except } allowed.",
+          "match": "(\\$\\{)([^}]*)(\\})",
+          "name": "variable.other.braced.tcl",
+          "captures": {
+            "1": { "name": "punctuation.definition.variable.tcl" },
+            "2": { "name": "variable.other.tcl" },
+            "3": { "name": "punctuation.definition.variable.tcl" }
+          }
+        },
+        {
+          "comment": "$array(index) — array access.",
+          "match": "(\\$)((?:::)?[A-Za-z_][\\w]*(?:::[A-Za-z_][\\w]*)*)(\\()([^)]*)(\\))",
+          "captures": {
+            "1": { "name": "punctuation.definition.variable.tcl" },
+            "2": { "name": "variable.other.array.tcl" },
+            "3": { "name": "punctuation.section.array.begin.tcl" },
+            "4": { "name": "variable.parameter.index.tcl" },
+            "5": { "name": "punctuation.section.array.end.tcl" }
+          }
+        },
+        {
+          "comment": "$var — simple variable with optional namespace qualifiers.",
+          "match": "(\\$)((?:::)?[A-Za-z_][\\w]*(?:::[A-Za-z_][\\w]*)*)",
+          "captures": {
+            "1": { "name": "punctuation.definition.variable.tcl" },
+            "2": { "name": "variable.other.tcl" }
+          }
+        }
+      ]
+    },
+    "string-double": {
+      "begin": "\"",
+      "end": "\"",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.string.begin.tcl" }
+      },
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.string.end.tcl" }
+      },
+      "name": "string.quoted.double.tcl",
+      "patterns": [
+        {
+          "match": "\\\\(?:[abfnrtv\\\\\"]|x[0-9A-Fa-f]{1,2}|u[0-9A-Fa-f]{1,4}|U[0-9A-Fa-f]{1,8}|[0-7]{1,3}|\\n)",
+          "name": "constant.character.escape.tcl"
+        },
+        { "include": "#variable-substitution" },
+        { "include": "#command-substitution" }
+      ]
+    },
+    "braced-block": {
+      "comment": "Brace-quoted word — no substitutions. We still highlight inner tokens as script-ish because braces commonly contain Tcl code (proc body, if body, etc.).",
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "0": { "name": "punctuation.section.braces.begin.tcl" }
+      },
+      "endCaptures": {
+        "0": { "name": "punctuation.section.braces.end.tcl" }
+      },
+      "name": "meta.braces.tcl",
+      "patterns": [
+        { "include": "#comment-line" },
+        { "include": "#proc-definition" },
+        { "include": "#namespace-eval" },
+        { "include": "#package-stmt" },
+        { "include": "#variable-decl" },
+        { "include": "#control-flow" },
+        { "include": "#exception-handling" },
+        { "include": "#expr-command" },
+        { "include": "#tk-widget-commands" },
+        { "include": "#tk-geometry" },
+        { "include": "#tk-bind" },
+        { "include": "#builtin-commands" },
+        { "include": "#variable-substitution" },
+        { "include": "#string-double" },
+        { "include": "#braced-block" },
+        { "include": "#command-substitution" },
+        { "include": "#option-flag" },
+        { "include": "#numbers" },
+        { "include": "#operators" }
+      ]
+    },
+    "command-substitution": {
+      "begin": "\\[",
+      "end": "\\]",
+      "beginCaptures": {
+        "0": { "name": "punctuation.section.bracket.begin.tcl" }
+      },
+      "endCaptures": {
+        "0": { "name": "punctuation.section.bracket.end.tcl" }
+      },
+      "name": "meta.command-substitution.tcl",
+      "patterns": [
+        { "include": "#proc-definition" },
+        { "include": "#namespace-eval" },
+        { "include": "#package-stmt" },
+        { "include": "#variable-decl" },
+        { "include": "#control-flow" },
+        { "include": "#exception-handling" },
+        { "include": "#expr-command" },
+        { "include": "#tk-widget-commands" },
+        { "include": "#tk-geometry" },
+        { "include": "#tk-bind" },
+        { "include": "#builtin-commands" },
+        { "include": "#variable-substitution" },
+        { "include": "#string-double" },
+        { "include": "#braced-block" },
+        { "include": "#command-substitution" },
+        { "include": "#option-flag" },
+        { "include": "#numbers" },
+        { "include": "#operators" }
+      ]
+    },
+    "option-flag": {
+      "comment": "Dash-prefixed option flags common in Tk and Tcl commands.",
+      "match": "(?<=[\\s\\[{])(-[A-Za-z][\\w-]*)\\b",
+      "name": "variable.parameter.option.tcl"
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "match": "\\b0[xX][0-9A-Fa-f]+\\b",
+          "name": "constant.numeric.hex.tcl"
+        },
+        {
+          "match": "\\b0[oO][0-7]+\\b",
+          "name": "constant.numeric.octal.tcl"
+        },
+        {
+          "match": "\\b0[bB][01]+\\b",
+          "name": "constant.numeric.binary.tcl"
+        },
+        {
+          "match": "\\b\\d+\\.\\d+(?:[eE][+-]?\\d+)?\\b",
+          "name": "constant.numeric.float.tcl"
+        },
+        {
+          "match": "\\b\\d+(?:[eE][+-]?\\d+)\\b",
+          "name": "constant.numeric.float.tcl"
+        },
+        {
+          "match": "\\b\\d+\\b",
+          "name": "constant.numeric.integer.tcl"
+        }
+      ]
+    },
+    "operators": {
+      "match": ";",
+      "name": "punctuation.terminator.statement.tcl"
+    }
+  }
+}

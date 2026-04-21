@@ -1,0 +1,13 @@
+{
+  "file": "03-expr-substitution.tcl",
+  "painPoint": "PP-02 expr { } must recognise $var and [cmd] substitutions",
+  "description": "expr block highlights variables, commands, operators",
+  "checks": [
+    { "name": "expr keyword",          "line": 1, "col": 12, "mustInclude": "support.function.builtin.expr" },
+    { "name": "$a inside expr",        "line": 1, "col": 18, "mustInclude": ["variable", "meta.expression"] },
+    { "name": "arithmetic operator",   "line": 1, "col": 21, "mustInclude": "keyword.operator.arithmetic" },
+    { "name": "nested [pow ...] cmd-sub bracket", "line": 1, "col": 23, "mustInclude": "punctuation.section.bracket.begin" },
+    { "name": "$b inside nested cmd-sub","line": 1, "col": 28, "mustInclude": "variable" },
+    { "name": "eq operator in expr",   "line": 2, "col": 19, "mustInclude": "keyword.operator.logical" }
+  ]
+}

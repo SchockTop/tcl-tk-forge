@@ -1,0 +1,20 @@
+{
+  "name": "tcl-tk-forge-harness",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Self-testing tokenizer for the tcl-tk-forge TextMate grammar.",
+  "type": "module",
+  "scripts": {
+    "test": "node run.js && node run-scanner.js && node run-index.js",
+    "test:grammar": "node run.js",
+    "test:scanner": "node run-scanner.js",
+    "test:index": "node run-index.js",
+    "test:diagnostics": "node run-diagnostics.js",
+    "html": "node run.js --html",
+    "json": "node run.js --json && node run-scanner.js --json"
+  },
+  "dependencies": {
+    "vscode-textmate": "^9.0.0",
+    "vscode-oniguruma": "^2.0.1"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "file": "02-brace-packing.tcl",
+  "painPoint": "PP-01 Closing brace packing shouldn't break tokenisation",
+  "description": "Packed closing braces and brackets still parse correctly",
+  "checks": [
+    { "name": "if keyword",              "line": 1, "col": 0,  "mustInclude": "keyword.control" },
+    { "name": "set inside inline body",  "line": 1, "col": 13, "mustInclude": "support.function.builtin" },
+    { "name": "final closing brace",     "line": 1, "col": 20, "mustInclude": "punctuation.section.braces.end" },
+    { "name": "nested if keyword",       "line": 2, "col": 9,  "mustInclude": "keyword.control" },
+    { "name": "triple list builtin",     "line": 3, "col": 12, "mustInclude": "support.function.builtin" },
+    { "name": "triple closing brackets", "line": 3, "col": 32, "mustInclude": "punctuation.section.bracket.end" }
+  ]
+}

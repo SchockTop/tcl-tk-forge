@@ -1,0 +1,12 @@
+{
+  "file": "07-heredoc-subst.tcl",
+  "painPoint": "PP-01/PP-02 subst {} heredoc-style blocks still highlight inner $var and [cmd]",
+  "description": "Substitutions inside subst { ... }",
+  "checks": [
+    { "name": "subst builtin",      "line": 1, "col": 14, "mustInclude": "support.function.builtin" },
+    { "name": "$name inside subst", "line": 2, "col": 11, "mustInclude": "variable.other" },
+    { "name": "[llength ...] cmd-sub opens", "line": 3, "col": 13, "mustInclude": "punctuation.section.bracket.begin" },
+    { "name": "llength builtin",    "line": 3, "col": 14, "mustInclude": "support.function.builtin" },
+    { "name": "$items inside cmd-sub", "line": 3, "col": 23, "mustInclude": "variable.other" }
+  ]
+}

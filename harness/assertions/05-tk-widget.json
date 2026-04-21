@@ -1,0 +1,18 @@
+{
+  "file": "05-tk-widget.tcl",
+  "painPoint": "PP-04 Tk widget commands and option flags highlighted distinctly",
+  "description": "Tk widgets, ttk widgets, pack/bind, -option flags",
+  "checks": [
+    { "name": "package keyword",     "line": 1, "col": 0,  "mustInclude": "keyword.other.package" },
+    { "name": "require action",      "line": 1, "col": 8,  "mustInclude": "keyword.other.package-action" },
+    { "name": "Tk package name",     "line": 1, "col": 16, "mustInclude": "entity.name.package" },
+    { "name": "button widget",       "line": 2, "col": 0,  "mustInclude": "support.function.tk" },
+    { "name": "-text option flag",   "line": 2, "col": 10, "mustInclude": "variable.parameter.option" },
+    { "name": "string after -text",  "line": 2, "col": 16, "mustInclude": "string.quoted.double" },
+    { "name": "-command option",     "line": 2, "col": 27, "mustInclude": "variable.parameter.option" },
+    { "name": "ttk::entry widget",   "line": 3, "col": 0,  "mustInclude": "support.function.tk" },
+    { "name": "pack geometry",       "line": 4, "col": 0,  "mustInclude": "support.function.tk" },
+    { "name": "-side option",        "line": 4, "col": 8,  "mustInclude": "variable.parameter.option" },
+    { "name": "bind command",        "line": 5, "col": 0,  "mustInclude": "support.function.tk" }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "file": "04-namespace.tcl",
+  "painPoint": "PP-03 Namespace-aware highlighting for namespace eval / ::qualified names",
+  "description": "namespace eval and fully-qualified proc names",
+  "checks": [
+    { "name": "namespace keyword",  "line": 1, "col": 0,  "mustInclude": "storage.type.namespace" },
+    { "name": "eval action",        "line": 1, "col": 10, "mustInclude": "keyword.other.namespace-action" },
+    { "name": "namespace name",     "line": 1, "col": 15, "mustInclude": "entity.name.namespace" },
+    { "name": "variable declaration","line": 2, "col": 4,  "mustInclude": "keyword.declaration" },
+    { "name": "proc keyword",       "line": 3, "col": 4,  "mustInclude": "storage.type" },
+    { "name": "qualified proc name","line": 3, "col": 9,  "mustInclude": "entity.name.function" },
+    { "name": "return keyword",     "line": 4, "col": 8,  "mustInclude": "keyword.control" },
+    { "name": "nested expr",        "line": 4, "col": 16, "mustInclude": "support.function.builtin.expr" }
+  ]
+}

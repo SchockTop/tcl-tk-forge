@@ -1,0 +1,15 @@
+{
+  "file": "01-comment-after-brace.tcl",
+  "painPoint": "PP-01 Syntax highlighting breaks on legitimate Tcl (comments inside braces, trailing ;#)",
+  "description": "Comments inside proc body and after ;",
+  "checks": [
+    { "name": "proc keyword",        "line": 1, "col": 0,  "mustInclude": "storage.type" },
+    { "name": "proc name",           "line": 1, "col": 5,  "mustInclude": "entity.name.function" },
+    { "name": "# inside body",       "line": 2, "col": 4,  "mustInclude": "comment.line" },
+    { "name": "text inside comment", "line": 2, "col": 10, "mustInclude": "comment" },
+    { "name": "set builtin",         "line": 3, "col": 4,  "mustInclude": "support.function.builtin" },
+    { "name": "semicolon terminator","line": 3, "col": 12, "mustInclude": "punctuation.terminator" },
+    { "name": "trailing #",          "line": 3, "col": 13, "mustInclude": "comment" },
+    { "name": "trailing comment text","line": 3, "col": 20, "mustInclude": "comment" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "file": "11-package.tcl",
+  "description": "Package require / provide statements",
+  "braceImbalance": 0,
+  "bracketImbalance": 0,
+  "expected": [
+    { "kind": "package-require", "name": "Tcl",   "detail": "8.6" },
+    { "kind": "package-provide", "name": "mylib", "detail": "1.2.3" },
+    { "kind": "package-require", "name": "Tk",    "detail": "8.6.13" }
+  ]
+}

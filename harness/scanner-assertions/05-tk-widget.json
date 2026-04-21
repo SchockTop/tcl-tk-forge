@@ -1,0 +1,9 @@
+{
+  "file": "05-tk-widget.tcl",
+  "description": "Package require + Tk widget commands (no proc/namespace to extract)",
+  "braceImbalance": 0,
+  "bracketImbalance": 0,
+  "expected": [
+    { "kind": "package-require", "name": "Tk" }
+  ]
+}

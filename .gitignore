@@ -1,0 +1,33 @@
+# Build outputs
+dist/
+out/
+*.vsix
+
+# Dependencies
+node_modules/
+
+# VS Code test runner
+.vscode-test/
+.vscode-test-web/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+*.swp
+*.swo
+
+# Claude Code project files
+.claude/
+
+# Development screenshots / scratch
+Check1/
+
+# Harness output (generated, not source)
+harness/out/

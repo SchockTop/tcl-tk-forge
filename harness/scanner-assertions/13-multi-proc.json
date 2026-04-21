@@ -1,0 +1,20 @@
+{
+  "file": "13-multi-proc.tcl",
+  "description": "Multi-proc, nested namespaces, source, package statements",
+  "braceImbalance": 0,
+  "bracketImbalance": 0,
+  "expected": [
+    { "kind": "package-provide",  "name": "myapp",                 "detail": "1.0" },
+    { "kind": "package-require",  "name": "Tcl",                   "detail": "8.6" },
+    { "kind": "package-require",  "name": "Tk" },
+    { "kind": "source",           "name": "lib/utils.tcl" },
+    { "kind": "namespace",        "name": "::myapp",               "container": "" },
+    { "kind": "variable",         "name": "::myapp::state",        "container": "::myapp" },
+    { "kind": "variable",         "name": "::myapp::config",       "container": "::myapp" },
+    { "kind": "proc",             "name": "::myapp::init",         "container": "::myapp",    "detail": "args" },
+    { "kind": "proc",             "name": "::myapp::shutdown",     "container": "::myapp",    "detail": "" },
+    { "kind": "namespace",        "name": "::myapp::ui",           "container": "::myapp" },
+    { "kind": "proc",             "name": "::myapp::ui::build",    "container": "::myapp::ui", "detail": "root" },
+    { "kind": "proc",             "name": "::main",                "container": "",           "detail": "" }
+  ]
+}

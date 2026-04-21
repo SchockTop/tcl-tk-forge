@@ -1,0 +1,11 @@
+{
+  "file": "04-namespace.tcl",
+  "description": "Namespace + qualified proc",
+  "braceImbalance": 0,
+  "bracketImbalance": 0,
+  "expected": [
+    { "kind": "namespace", "name": "::foo::bar",           "container": "" },
+    { "kind": "variable",  "name": "::foo::bar::counter",  "container": "::foo::bar" },
+    { "kind": "proc",      "name": "::foo::bar::baz",      "container": "::foo::bar", "detail": "n" }
+  ]
+}

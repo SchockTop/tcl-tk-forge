@@ -1,0 +1,174 @@
+{
+  "proc": {
+    "prefix": "proc",
+    "body": [
+      "proc ${1:name} {${2:args}} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Define a procedure"
+  },
+  "proc with namespace": {
+    "prefix": "procns",
+    "body": [
+      "proc ::${1:ns}::${2:name} {${3:args}} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Define a namespace-qualified procedure"
+  },
+  "namespace eval": {
+    "prefix": "nseval",
+    "body": [
+      "namespace eval ${1:name} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Create / extend a namespace"
+  },
+  "package require": {
+    "prefix": "pkgreq",
+    "body": "package require ${1:Tcl} ${2:8.6}",
+    "description": "Require a package"
+  },
+  "package provide": {
+    "prefix": "pkgprov",
+    "body": "package provide ${1:name} ${2:1.0}",
+    "description": "Declare this file provides a package"
+  },
+  "if": {
+    "prefix": "if",
+    "body": [
+      "if {${1:condition}} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "if-else": {
+    "prefix": "ife",
+    "body": [
+      "if {${1:condition}} {",
+      "\t$2",
+      "} else {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "if-elseif-else": {
+    "prefix": "ifee",
+    "body": [
+      "if {${1:c1}} {",
+      "\t$2",
+      "} elseif {${3:c2}} {",
+      "\t$4",
+      "} else {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "while": {
+    "prefix": "while",
+    "body": [
+      "while {${1:condition}} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "for": {
+    "prefix": "for",
+    "body": [
+      "for {set ${1:i} 0} {$$1 < ${2:n}} {incr $1} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "foreach": {
+    "prefix": "foreach",
+    "body": [
+      "foreach ${1:item} ${2:list} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "switch": {
+    "prefix": "switch",
+    "body": [
+      "switch -- ${1:value} {",
+      "\t${2:pattern1} {",
+      "\t\t$3",
+      "\t}",
+      "\tdefault {",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ]
+  },
+  "try-on-trap": {
+    "prefix": "try",
+    "body": [
+      "try {",
+      "\t${1:# body}",
+      "} on error {${2:msg} ${3:opts}} {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "try-finally": {
+    "prefix": "tryf",
+    "body": [
+      "try {",
+      "\t${1:# body}",
+      "} finally {",
+      "\t$0",
+      "}"
+    ]
+  },
+  "catch": {
+    "prefix": "catch",
+    "body": "if {[catch {${1:script}} ${2:result} ${3:opts}]} {\n\t$0\n}"
+  },
+  "after": {
+    "prefix": "after",
+    "body": "after ${1:ms} {${2:script}}"
+  },
+  "bind": {
+    "prefix": "bind",
+    "body": "bind ${1:.widget} <${2:Button-1}> {${0:script}}"
+  },
+  "button": {
+    "prefix": "button",
+    "body": "button ${1:.b} -text \"${2:Click me}\" -command {$0}"
+  },
+  "ttk button": {
+    "prefix": "ttkbutton",
+    "body": "ttk::button ${1:.b} -text \"${2:Click me}\" -command {$0}"
+  },
+  "label": {
+    "prefix": "label",
+    "body": "label ${1:.l} -text \"${2:Label}\"$0"
+  },
+  "entry": {
+    "prefix": "entry",
+    "body": "entry ${1:.e} -textvariable ${2:::varName}$0"
+  },
+  "frame": {
+    "prefix": "frame",
+    "body": "frame ${1:.f}$0"
+  },
+  "pack": {
+    "prefix": "pack",
+    "body": "pack ${1:.widget} -side ${2:top} -fill ${3:both} -expand ${4:1}$0"
+  },
+  "grid": {
+    "prefix": "grid",
+    "body": "grid ${1:.widget} -row ${2:0} -column ${3:0} -sticky ${4:nsew}$0"
+  },
+  "test case": {
+    "prefix": "test",
+    "body": [
+      "test ${1:name}-${2:1.0} \"${3:description}\" -body {",
+      "\t$4",
+      "} -result {${0:expected}}"
+    ]
+  }
+}

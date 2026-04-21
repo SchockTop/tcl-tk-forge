@@ -1,0 +1,10 @@
+{
+  "file": "imbalance-missing-brace.tcl",
+  "description": "PP-11 diagnostics: unclosed proc body yields braceImbalance=+1",
+  "painPoint": "PP-11",
+  "braceImbalance": 1,
+  "bracketImbalance": 0,
+  "expected": [
+    { "kind": "proc", "name": "greet" }
+  ]
+}

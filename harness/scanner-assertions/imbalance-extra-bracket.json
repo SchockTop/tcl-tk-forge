@@ -1,0 +1,8 @@
+{
+  "file": "imbalance-extra-bracket.tcl",
+  "description": "PP-11 diagnostics: spurious ']' yields bracketImbalance=-1",
+  "painPoint": "PP-11",
+  "braceImbalance": 0,
+  "bracketImbalance": -1,
+  "expected": []
+}

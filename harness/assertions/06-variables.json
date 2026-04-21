@@ -1,0 +1,16 @@
+{
+  "file": "06-variables.tcl",
+  "painPoint": "PP-05 All legal Tcl variable forms ($v, $arr(i), ${name}, $::ns::v)",
+  "description": "Variable substitution forms",
+  "checks": [
+    { "name": "set builtin",         "line": 1, "col": 0,  "mustInclude": "support.function.builtin" },
+    { "name": "$foo sigil",          "line": 2, "col": 8,  "mustInclude": "punctuation.definition.variable" },
+    { "name": "$foo name",           "line": 2, "col": 9,  "mustInclude": "variable.other" },
+    { "name": "$arr(key) sigil",     "line": 3, "col": 9,  "mustInclude": "punctuation.definition.variable" },
+    { "name": "$arr name",           "line": 3, "col": 10, "mustInclude": "variable.other.array" },
+    { "name": "$arr(key) index",     "line": 3, "col": 14, "mustInclude": "variable.parameter.index" },
+    { "name": "${weird name}",       "line": 4, "col": 12, "mustInclude": "variable.other.braced" },
+    { "name": "braced varname text", "line": 4, "col": 20, "mustInclude": "variable.other" },
+    { "name": "$::ns::var",          "line": 5, "col": 10, "mustInclude": "variable.other" }
+  ]
+}
